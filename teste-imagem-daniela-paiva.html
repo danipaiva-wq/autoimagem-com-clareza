@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teste de Imagem · Daniela Paiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --preto:#1A1A18;
+    --offwhite:#FAFAF7;
+    --dourado:#C9A96E;
+    --dourado-claro:#E4D3AE;
+    --cinza:#54504A;
+    --linha:rgba(26,26,24,0.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--offwhite);
+    color:var(--preto);
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+    min-height:100dvh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* luz de inverno, quieta */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(201,169,110,0.10), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .palco{
+    width:100%;
+    max-width:560px;
+    padding:32px 26px 56px;
+    display:flex;
+    flex-direction:column;
+    min-height:100dvh;
+    position:relative;
+    z-index:1;
+  }
+
+  /* topo com monograma */
+  .topo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding-top:8px;
+  }
+  .monograma{width:54px;height:54px}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--dourado);
+    font-weight:500;
+  }
+
+  /* barra de progresso, fio de ouro */
+  .progresso-trilho{
+    height:1px;
+    width:100%;
+    background:var(--linha);
+    margin:26px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .progresso-fio{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:0%;
+    background:linear-gradient(90deg,var(--dourado-claro),var(--dourado));
+    transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .conteudo{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:36px 0;
+  }
+
+  /* animação de entrada */
+  .tela{display:none}
+  .tela.ativa{display:block;animation:surge .55s ease both}
+  @keyframes surge{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  h1{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:500;
+    font-size:34px;
+    line-height:1.18;
+    letter-spacing:-0.01em;
+    margin-bottom:18px;
+  }
+  .abertura h1{font-size:38px}
+  .sub{
+    font-size:17.5px;
+    color:var(--cinza);
+    max-width:44ch;
+  }
+
+  .campo{margin-top:30px}
+  .campo label{
+    display:block;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--cinza);
+    margin-bottom:10px;
+  }
+  input[type=text]{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--linha);
+    font-family:"Cormorant Garamond",serif;
+    font-size:26px;
+    color:var(--preto);
+    padding:6px 2px 10px;
+    outline:none;
+    transition:border-color .3s;
+  }
+  input[type=text]:focus{border-color:var(--dourado)}
+  input[type=text]::placeholder{color:rgba(107,103,95,0.45);font-style:italic}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--preto);
+    color:var(--offwhite);
+    border:none;
+    font-family:"DM Sans",sans-serif;
+    font-size:14px;
+    font-weight:400;
+    letter-spacing:0.04em;
+    padding:17px 30px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:transform .2s ease, background .3s ease;
+    width:100%;
+    margin-top:34px;
+  }
+  .btn:hover{background:#000}
+  .btn:active{transform:scale(.99)}
+  .btn:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
+
+  /* pergunta */
+  .contador{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--dourado);
+    margin-bottom:14px;
+  }
+  .pergunta{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:500;
+    font-size:27px;
+    line-height:1.25;
+    margin-bottom:28px;
+  }
+  .opcoes{display:flex;flex-direction:column;gap:12px}
+  .opcao{
+    text-align:left;
+    background:#fff;
+    border:1px solid var(--linha);
+    border-radius:3px;
+    padding:18px 20px;
+    font-family:inherit;
+    font-size:16.5px;
+    font-weight:400;
+    color:var(--preto);
+    cursor:pointer;
+    transition:border-color .25s, background .25s, transform .15s;
+    line-height:1.45;
+  }
+  .opcao:hover{border-color:var(--dourado);background:#fff}
+  .opcao:active{transform:scale(.995)}
+  .opcao:focus-visible{outline:2px solid var(--dourado);outline-offset:2px}
+
+  /* resultado */
+  .selo{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--cinza);
+    margin-bottom:12px;
+  }
+  .perfil-nome{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:40px;
+    line-height:1.1;
+    margin-bottom:6px;
+  }
+  .filete{
+    width:44px;height:1px;background:var(--dourado);
+    margin:22px 0;
+  }
+  .bloco{margin-bottom:24px}
+  .bloco .rotulo{
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--dourado);
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .bloco p{font-size:16.5px;color:#2c2b28}
+  .encerramento{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;
+    font-size:20px;
+    line-height:1.4;
+    color:var(--preto);
+    margin:30px 0 6px;
+  }
+
+  .ctas{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .cta-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:inherit;
+    background:#fff;
+    border:1px solid var(--linha);
+    border-radius:3px;
+    padding:16px 18px;
+    transition:border-color .25s, transform .15s;
+  }
+  .cta-card:hover{border-color:var(--dourado)}
+  .cta-card:active{transform:scale(.995)}
+  .cta-card:focus-visible{outline:2px solid var(--dourado);outline-offset:2px}
+  .cta-ico{
+    flex:0 0 40px;height:40px;width:40px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:var(--offwhite);
+    border:1px solid var(--linha);
+  }
+  .cta-txt strong{
+    display:block;
+    font-family:"DM Sans",sans-serif;
+    font-weight:500;
+    font-size:15px;
+  }
+  .cta-txt span{
+    display:block;
+    font-size:14px;
+    color:var(--cinza);
+    line-height:1.45;
+    margin-top:3px;
+  }
+
+  .rodape{
+    text-align:center;
+    margin-top:40px;
+    font-size:11px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:rgba(107,103,95,0.6);
+  }
+
+  @media (max-width:400px){
+    h1{font-size:30px}
+    .abertura h1{font-size:32px}
+    .perfil-nome{font-size:34px}
+    .pergunta{font-size:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tela.ativa{animation:none}
+    .progresso-fio{transition:none}
+  }
+</style>
+</head>
+<body>
+  <main class="palco">
+    <div class="topo">
+      <svg class="monograma" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daniela Paiva">
+        <g fill="none" stroke="#1A1A18" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="100" cy="100" r="84"></circle>
+          <path d="M70,52 L70,156"></path>
+          <path d="M70,52 C104,52 118,76 118,104 C118,132 104,156 70,156"></path>
+          <path d="M150,52 L150,156"></path>
+          <path d="M70,156 L150,52"></path>
+        </g>
+        <circle cx="107" cy="106.5" r="5.5" fill="#1A1A18"></circle>
+      </svg>
+      <div class="eyebrow">Daniela Paiva</div>
+    </div>
+
+    <div class="progresso-trilho"><div class="progresso-fio" id="fio"></div></div>
+
+    <div class="conteudo" id="conteudo">
+
+      <!-- ABERTURA -->
+      <section class="tela ativa abertura" id="abertura">
+        <div class="eyebrow" style="margin-bottom:18px">PELE · Edição Inverno</div>
+        <h1>A imagem que você passa está à altura de quem você é?</h1>
+        <p class="sub">Um teste rápido, de menos de dois minutos. Você vai enxergar como o mundo digital te vê hoje, e qual o próximo passo pra isso mudar. Sem julgamento, entre nós.</p>
+        <div class="campo">
+          <label for="nome">Como você quer ser chamada?</label>
+          <input type="text" id="nome" placeholder="seu primeiro nome" autocomplete="given-name" />
+        </div>
+        <button class="btn" id="iniciar">Começar o teste</button>
+      </section>
+
+      <!-- PERGUNTA -->
+      <section class="tela" id="tela-pergunta">
+        <div class="contador" id="contador"></div>
+        <div class="pergunta" id="pergunta"></div>
+        <div class="opcoes" id="opcoes"></div>
+      </section>
+
+      <!-- RESULTADO -->
+      <section class="tela" id="tela-resultado">
+        <div class="selo">O seu retrato de hoje</div>
+        <div class="perfil-nome" id="perfil-nome"></div>
+        <p class="sub" id="perfil-linha"></p>
+        <div class="filete"></div>
+
+        <div class="bloco">
+          <div class="rotulo">O que a sua imagem comunica hoje</div>
+          <p id="perfil-espelho"></p>
+        </div>
+        <div class="bloco">
+          <div class="rotulo">O que isso revela</div>
+          <p id="perfil-revela"></p>
+        </div>
+        <div class="bloco">
+          <div class="rotulo">O seu próximo passo</div>
+          <p id="perfil-passo"></p>
+        </div>
+
+        <p class="encerramento" id="perfil-encerra"></p>
+
+        <div class="ctas">
+          <a class="cta-card" id="cta-insta" href="#" target="_blank" rel="noopener">
+            <span class="cta-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A18" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#C9A96E" stroke="none"/></svg>
+            </span>
+            <span class="cta-txt">
+              <strong>Seguir a Dani no Instagram</strong>
+              <span>Aqui a gente continua junta, uma mulher ajudando a outra a não desistir de si.</span>
+            </span>
+          </a>
+          <a class="cta-card" id="cta-wpp" href="#" target="_blank" rel="noopener">
+            <span class="cta-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A18" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg>
+            </span>
+            <span class="cta-txt">
+              <strong>Quero o raio-x completo do meu perfil</strong>
+              <span>Fala comigo no WhatsApp. Eu te conto como a Análise faz isso por inteiro.</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="rodape">Daniela Paiva · Estrategista Digital</div>
+      </section>
+
+    </div>
+  </main>
+
+<script>
+/* =========================================================
+   AJUSTE AQUI ANTES DE PUBLICAR  (2 informações suas)
+   ========================================================= */
+const INSTAGRAM_URL   = "https://instagram.com/danielapaiva.co";
+const WHATSAPP_NUMERO = "5513900000000"; // pais+ddd+numero, so numeros. ex: 5513999998888
+/* ========================================================= */
+
+const PERGUNTAS = [
+  {
+    q: "Quando alguém te encontra pela primeira vez no Instagram, o que o seu perfil conta sobre você?",
+    opcoes: [
+      { t: "Conta certinho quem eu sou e o que eu faço", p: 4 },
+      { t: "Conta em partes, mas fica meio solto", p: 3 },
+      { t: "Sinceramente, não sei bem o que ele passa", p: 2 },
+      { t: "Nem penso nisso, posto o que vem na hora", p: 1 },
+    ],
+  },
+  {
+    q: "O quanto a imagem que você passa no digital influencia como as pessoas te veem e te procuram?",
+    opcoes: [
+      { t: "É decisivo, molda tudo", p: 4 },
+      { t: "Influencia bastante", p: 3 },
+      { t: "Um pouco, eu acho", p: 2 },
+      { t: "Nunca parei pra pensar nisso", p: 1 },
+    ],
+  },
+  {
+    q: "Nas suas escolhas de imagem (as cores, as fotos, o que você mostra), o que mais se parece com você?",
+    opcoes: [
+      { t: "Tem intenção e coerência, cada coisa tem um porquê", p: 4 },
+      { t: "Tenho uma noção, mas mudo bastante", p: 3 },
+      { t: "Vou no gosto do dia", p: 2 },
+      { t: "É meio no achismo mesmo", p: 1 },
+    ],
+  },
+  {
+    q: "Se hoje surgisse uma oportunidade grande (um convite, um cliente, uma parceria), a sua imagem atual está pronta pra te representar?",
+    opcoes: [
+      { t: "Sim, com orgulho", p: 4 },
+      { t: "Mais ou menos, eu daria um jeito", p: 3 },
+      { t: "Acho que não, ia travar", p: 2 },
+      { t: "Com certeza não", p: 1 },
+    ],
+  },
+  {
+    q: "Quando você pensa em aparecer mais, se mostrar mais, o que costuma te segurar?",
+    opcoes: [
+      { t: "Nada, eu me mostro numa boa", p: 4 },
+      { t: "Falta tempo e um método claro", p: 3 },
+      { t: "Não sei bem como fazer", p: 2 },
+      { t: "Aquela voz de 'quem sou eu pra isso'", p: 1 },
+    ],
+  },
+];
+
+const PERFIS = [
+  {
+    min: 5, max: 10,
+    nome: "A Essência à Espera",
+    linha: "Você tem muito mais valor do que o seu digital mostra hoje.",
+    espelho: "Anos de vivência, sensibilidade, uma história que te transformou. Quem te conhece de perto sabe disso. Mas a distância entre quem você é e o que o seu perfil comunica ainda é grande, e é essa distância que faz uma mulher que já é referência parecer que está começando agora.",
+    revela: "A sua imagem hoje trabalha contra a sua história em vez de contar ela. E ninguém decide te procurar por aquilo que não consegue enxergar.",
+    passo: "Antes de qualquer estratégia, você precisa de clareza: entender o que o seu perfil comunica agora e o que ele precisa comunicar pra te representar de verdade. É daí que tudo começa a mudar.",
+    encerra: "Você não está atrasada. Você está prestes a ser vista."
+  },
+  {
+    min: 11, max: 15,
+    nome: "A Presença em Construção",
+    linha: "Você já sente que a imagem importa, e isso te coloca na frente da maioria.",
+    espelho: "Dá pra ver o seu esforço no digital. Um post pensado aqui, uma ideia boa ali. Mas está tudo montado em pedaços, sem um fio que costure e faça cada escolha dizer a mesma coisa sobre você. O resultado é uma presença que aparece, e some, e aparece de novo, sem deixar marca.",
+    revela: "Você não precisa de mais dicas soltas salvas no Instagram. Você precisa de um fio condutor, uma linha clara que transforme esforço espalhado em presença que fica.",
+    passo: "Reunir o que hoje está espalhado em um posicionamento só, com clareza do próximo passo. Quando isso acontece, o seu digital para de parecer improviso e começa a parecer você.",
+    encerra: "Você está mais perto do que imagina. Falta o fio que costura."
+  },
+  {
+    min: 16, max: 20,
+    nome: "A Marca em Potência",
+    linha: "Você entende o poder da imagem e age com intenção, e isso é raro.",
+    espelho: "Você cuida do que mostra, pensa antes de postar, tem um olhar apurado. Poucas mulheres chegam nesse nível de consciência. E é justamente aqui que mora um detalhe fino: existe uma diferença entre uma imagem bem cuidada e uma marca construída, e é nesse detalhe que as oportunidades grandes se decidem.",
+    revela: "O seu próximo salto não é sobre postar mais nem melhorar a estética. É sobre consistência e estratégia, fazer a sua imagem virar autoridade que trabalha por você mesmo quando você não está online.",
+    passo: "Elevar o que já é bom pra um nível profissional e coerente, com clareza do próximo passo. É o que separa quem tem presença de quem tem marca.",
+    encerra: "Você já sabe o caminho. Agora é sobre construir a marca que você merece."
+  },
+];
+
+const el = (id) => document.getElementById(id);
+let idx = 0, total = 0, nome = "";
+
+el("iniciar").addEventListener("click", () => {
+  nome = (el("nome").value || "").trim().split(" ")[0];
+  idx = 0; total = 0;
+  trocarTela("tela-pergunta");
+  renderPergunta();
+});
+el("nome").addEventListener("keydown", (e) => { if (e.key === "Enter") el("iniciar").click(); });
+
+function trocarTela(id){
+  document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa"));
+  el(id).classList.add("ativa");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function atualizarFio(passo){
+  const pct = (passo / (PERGUNTAS.length + 1)) * 100;
+  el("fio").style.width = pct + "%";
+}
+
+function renderPergunta(){
+  const p = PERGUNTAS[idx];
+  el("contador").textContent = "Pergunta " + (idx + 1) + " de " + PERGUNTAS.length;
+  el("pergunta").textContent = p.q;
+  const box = el("opcoes");
+  box.innerHTML = "";
+  p.opcoes.forEach((o) => {
+    const b = document.createElement("button");
+    b.className = "opcao";
+    b.textContent = o.t;
+    b.addEventListener("click", () => escolher(o.p));
+    box.appendChild(b);
+  });
+  atualizarFio(idx + 1);
+  el("tela-pergunta").classList.remove("ativa");
+  void el("tela-pergunta").offsetWidth;
+  el("tela-pergunta").classList.add("ativa");
+}
+
+function escolher(pontos){
+  total += pontos;
+  idx++;
+  if (idx < PERGUNTAS.length){
+    renderPergunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado(){
+  const perfil = PERFIS.find(p => total >= p.min && total <= p.max) || PERFIS[0];
+  atualizarFio(PERGUNTAS.length + 1);
+
+  const ola = nome ? (nome + ", ") : "";
+  el("perfil-nome").textContent = perfil.nome;
+  el("perfil-linha").textContent = perfil.linha;
+  el("perfil-espelho").textContent = perfil.espelho;
+  el("perfil-revela").textContent = perfil.revela;
+  el("perfil-passo").textContent = perfil.passo;
+  el("perfil-encerra").textContent = (ola ? ("Parabéns, " + ola + "por ter reservado esse dia inteiro pra você. ") : "Parabéns por ter reservado esse dia inteiro pra você. ") + perfil.encerra;
+
+  el("cta-insta").href = INSTAGRAM_URL;
+
+  const quemFala = nome ? ("Sou a " + nome + ", participei") : "Participei";
+  const msg = "Oi Dani! " + quemFala + " do PELE Inverno. Fiz o teste da imagem e meu resultado foi \"" + perfil.nome + "\". Quero saber mais sobre o seu trabalho.";
+  el("cta-wpp").href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(msg);
+
+  trocarTela("tela-resultado");
+}
+</script>
+</body>
+</html>
